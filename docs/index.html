@@ -77,6 +77,10 @@ footer{color:var(--mut);font-size:12.5px;text-align:center;padding:14px 12px cal
 .newsbtn{display:inline-flex;align-items:center;min-height:44px;margin-top:10px;background:#fff;color:#0b3c48;border-radius:22px;padding:6px 16px;font-weight:700;font-size:13.5px;text-decoration:none;font-family:"Noto Kufi Arabic","Geeza Pro","Segoe UI",Tahoma,sans-serif}
 #news{display:block;margin-top:24px}
 body:has(#news:target)>*:not(#news){display:none!important}
+.updlink{display:inline-flex;align-items:center;min-height:44px;margin:2px 0 6px;padding:0 14px;border:1px solid #ffffff73;border-radius:22px;background:#0000002e;color:#fff;font-size:13px;font-weight:700;text-decoration:none;font-family:"Noto Kufi Arabic","Geeza Pro","Segoe UI",Tahoma,sans-serif}
+#updates{display:block;margin-top:24px}
+#updates section p{margin:0 0 10px}
+body:has(#updates:target)>*:not(#updates){display:none!important}
 a.back{display:inline-flex;align-items:center;min-height:44px;text-decoration:none}
 a.btn{text-decoration:none;text-align:center;display:inline-flex;align-items:center;justify-content:center}
 .nojs{background:#fff4d6;color:#5a4300;border-bottom:2px solid #e0b84a;padding:10px 14px;font-size:14.5px;line-height:1.7}
@@ -214,6 +218,7 @@ body.pmode #poster{display:block;background:#fff;color:#111;min-height:100vh;pad
 <p class="meta">الخطابات المطبوعة (إيرادات المقطم والتظلم) لا تُملأ في المعاينة. افتح الملف على كمبيوتر أو جوال أندرويد لطباعتها.</p></section></div>
 <div class="hero"><div class="wrap">
   <h1>طريقة التعامل مع مديونية عدادات الكهرباء</h1>
+  <a class="updlink" href="#updates">🔔 تحديثات قادمة</a>
   <p>شكراً للأستاذ حسن عواد، مدير الشؤون القانونية، على التوضيح. املأ بياناتك مرة واحدة، فتمتلئ كل الرسائل والطلبات تلقائياً.</p>
   <div class="chips"><span>شكوى مديونية</span><span>إثبات شحن اضطراري</span><span>طلب مطبوع لإيرادات المقطم</span></div>
   <a class="newsbtn" href="#news">📰 عناوين وأخبار</a>
@@ -555,6 +560,15 @@ body.pmode #poster{display:block;background:#fff;color:#111;min-height:100vh;pad
 </div>
 </div>
 
+<div id="updates">
+<div class="nhead"><div class="wrap"><a class="back" href="#top">→ رجوع</a><h1>تحديثات قادمة</h1></div></div>
+<div class="wrap"><section>
+  <p>هذه الصفحة تُحدَّث تباعاً بما يستجد من أخبار وقرارات وخطوات، على الرابط نفسه. احفظ الرابط وارجع إليه، فكل تحديث يظهر فيه تلقائياً.</p>
+  <p>إن وصلك رد رسمي، أو رقم شكوى أفادك، أو خبر منشور برابطه، شاركه في جروب عمارتك ليستفيد غيرك.</p>
+  <p>لا تشارك أسماء ولا أرقام هواتف ولا صور مستندات شخصية.</p>
+  <p class="meta" id="upddate">آخر تحديث: 9 ديسمبر 2026</p>
+</section></div>
+</div>
 <script>
 const $=id=>document.getElementById(id);
 {for(const id of ['nojs','static']){const e=$(id);if(e)e.remove();}}

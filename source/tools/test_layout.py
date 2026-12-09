@@ -22,7 +22,7 @@ const name=e=>(e.id?'#'+e.id:'')+(e.className&&typeof e.className==='string'?'.'
 const sw=document.documentElement.scrollWidth;
 if(sw>vw+1)R.push(['hscroll',sw,vw]);
 for(const e of document.querySelectorAll('body *')){if(!vis(e))continue;const r=e.getBoundingClientRect();if(r.right>vw+1||r.left<-1){let p=e.parentElement,clipped=false;while(p){const s=getComputedStyle(p);if(/(auto|scroll|hidden)/.test(s.overflowX)){clipped=true;break}p=p.parentElement}if(!clipped)R.push(['out',name(e),Math.round(r.left),Math.round(r.right)])}}
-for(const e of document.querySelectorAll('button,a.btn,.tab,summary,select,input:not([type=checkbox]):not([type=radio]),textarea,a.back,a.newsbtn,a.rd,label.chk')){if(!vis(e))continue;const r=e.getBoundingClientRect();if(r.height<43.5)R.push(['tap<44',name(e),Math.round(r.height)])}
+for(const e of document.querySelectorAll('button,a.btn,.tab,summary,select,input:not([type=checkbox]):not([type=radio]),textarea,a.back,a.newsbtn,a.updlink,a.rd,label.chk')){if(!vis(e))continue;const r=e.getBoundingClientRect();if(r.height<43.5)R.push(['tap<44',name(e),Math.round(r.height)])}
 for(const e of document.querySelectorAll('input,select,textarea')){if(!vis(e))continue;const f=parseFloat(getComputedStyle(e).fontSize);if(f<16)R.push(['font<16',name(e),f])}
 const seen=new Set();const tw=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT);let n;
 while(n=tw.nextNode()){if(!n.textContent.trim())continue;const e=n.parentElement;if(!e||seen.has(e)||!vis(e)||e.closest('#letter'))continue;seen.add(e);const s=getComputedStyle(e);const c=rgba(s.color);if(!c)continue;
@@ -40,8 +40,8 @@ with sync_playwright() as p:
       for w in WIDTHS:
         c=b.new_context(viewport={'width':w,'height':900},color_scheme=scheme)
         pg=c.new_page(); pg.goto(url)
-        for view in ['main','news']:
-          if view=='news': pg.goto(url.split('#')[0]+'#news'); pg.wait_for_timeout(150)
+        for view in ['main','news','updates']:
+          if view!='main': pg.goto(url.split('#')[0]+'#'+view); pg.wait_for_timeout(150)
           else:
             pg.evaluate("()=>{document.querySelectorAll('details').forEach(d=>d.open=true);const a=document.getElementById('logAdd');if(a)a.click();document.querySelectorAll('.sl').forEach(s=>s.classList.add('done'))}")
           seen=set()

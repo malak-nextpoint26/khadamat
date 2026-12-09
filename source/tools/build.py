@@ -6,6 +6,12 @@ b=base64.b64encode(open(S+'hassan_msg.jpg','rb').read()).decode()
 import os
 st=open(S+'static.html').read() if os.path.exists(S+'static.html') else ''
 out=(h.replace('__STATIC__',st)+i+t.replace('__NEWS__',n)).replace('__IMG__',b)
+# «آخر تحديث» of the updates section = build date (local), e.g. «9 ديسمبر 2026». Override with BUILD_DATE=YYYY-MM-DD.
+import datetime
+MONTHS=['يناير','فبراير','مارس','أبريل','مايو','يونيو','يوليو','أغسطس','سبتمبر','أكتوبر','نوفمبر','ديسمبر']
+bd=datetime.date.fromisoformat(os.environ['BUILD_DATE']) if os.environ.get('BUILD_DATE') else datetime.date.today()
+out=out.replace('__BUILD_DATE__',f'{bd.day} {MONTHS[bd.month-1]} {bd.year}')
+assert '__BUILD_DATE__' not in out
 # percent-encode non-ASCII characters inside href values
 out=re.sub(r'href="([^"]*)"',lambda m:'href="'+urllib.parse.quote(m.group(1),safe=":/?&=%#@+,;~!*'()-._")+'"',out)
 open(sys.argv[1],'w',encoding='utf-8',newline='\n').write(out)
