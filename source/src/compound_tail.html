@@ -7,8 +7,16 @@
   <li>الملف صار ملكك على جهازك: احتفظ به، وعدّل في الكلام كما تحب قبل الإرسال أو الطباعة، وشاركه مع من تريد.</li>
   <li>وإن ظهرت لنا كجيران فكرة أفضل أو ملاحظة، نطوّره معاً.</li>
 </ul></section>
+<div id="posterW" class="noprint" hidden><button class="btn alt big" type="button" id="posterBtn">🖨️ ملصق للمصعد/لوحة الإعلانات</button></div>
 </div>
 <footer><b>إخلاء مسؤولية:</b> معلومات عامة للتوعية، وليست استشارة قانونية. الصفحة لا تجمع بيانات ولا تتصل بأي خادم، وكل مستخدم مسؤول عمّا يكتبه ويرسله. المصادر مذكورة مع روابطها في «عناوين وأخبار». يُرجى التحقق من العناوين والأرقام قبل الاستخدام. آخر تحديث: 9 ديسمبر 2026.</footer>
+<div id="poster">
+  <div class="pbar noprint"><button class="btn" type="button" onclick="window.print()">طباعة</button><button class="btn alt" type="button" id="posterClose">إغلاق</button></div>
+  <h1 class="pt1">طريقة التعامل مع مديونية عدادات الكهرباء</h1>
+  <ul><li>امسح الرمز بكاميرا الجوال لتفتح الصفحة.</li><li>املأ بياناتك، فتمتلئ الرسائل والطلبات تلقائياً.</li><li>كل وحدة ترسل عن نفسها، وبالمستندات.</li></ul>
+  <div id="qr"></div>
+  <p class="purl" id="purl"></p>
+</div>
 __NEWS__
 <script>
 const $=id=>document.getElementById(id);
@@ -35,7 +43,7 @@ const unit=()=>{const t=val('tw'),f=val('fl'),a=$('ap').value==='o'?val('apo'):v
 const HA=`الأستاذ/ حسن عواد، المحامي، مدير الشؤون القانونية في ${DEV} (بحسب التوضيح المنشور)، والثابت في محاضر رسمية تمثيله للشركة بموجب التوكيل رقم 1251 لسنة 2022 توثيق جنوب القاهرة`;
 const HQ=`«اى مديونيه بتنزل على عداد الكهربا بتبقى من شركة الكهربا»، وأن من لديه مطالبات بخصوص الكهرباء «يتواصل مع الشركه كمالك»`;
 const em=()=>has('ndate')||has('namt')||has('nno');
-const ded=()=>`ظهرت على العداد مديونية${has('d1')?' بقيمة '+v('d1')+' جنيه':''}${has('dm')?'، ويُخصم من الشحن مبلغ '+v('dm')+' جنيه بصفة متكررة':''}${val('stop')?'، وتوقف الشحن كلياً حتى السداد':''}، ولا يظهر في إيصال الشحن ولا على شاشة العداد أي بيان لأصلها سوى عبارة «مديونية سابقة»، ويُستقطع منها من كل شحنة دون إيضاح`;
+const ded=()=>`ظهرت على العداد مديونية${has('d1')?' بقيمة '+v('d1')+' جنيه':''}${has('dm')?'، ويُخصم من الشحن مبلغ '+v('dm')+' جنيه بصفة متكررة':''}${val('stop')?'، وتوقف الشحن كلياً حتى السداد':''}، ولا يظهر في إيصال الشحن ولا على شاشة العداد أي بيان لأصلها سوى عبارة «مديونية سابقة»، ويُستقطع منها من كل شحنة دون إيضاح${logSeg()}`;
 const night=()=>em()?` وقد اضطررت إلى الشحن بتاريخ ${fdt(val('ndate'))} بمبلغ ${v('namt')} جنيه، خُصم منه ${v('nded')} جنيه كمديونية${has('nrec')?' (إيصال رقم '+v('nrec')+')':''}، تفادياً لانقطاع التيار عن مسكني${has('nno')?'، وأثبتُّ ذلك في حينه بالشكوى رقم '+v('nno'):''}، وكان السداد مع التحفظ وحفظ كافة الحقوق.`:'';
 const fm=()=>({paid:' علماً بأنني أوفيتُ بالتزاماتي من فروق المرافق.',inst:' علماً بأنني ملتزم بسداد فروق المرافق وفق الأقساط المقررة.'})[val('fm')]||'';
 const before=()=>`كانت الوحدة قبل تركيب العداد موصلة مباشرة دون عداد فردي، على العداد الإنشائي للمشروع، ثم بنظام الممارسة، ثم على عداد المحولات، وكانت ${DEV} تحصّل مقابل الاستهلاك شهرياً بإيصالات رسمية`;
@@ -132,6 +140,108 @@ function render(){$('letter').innerHTML=T[cur].f();const o=TO[+$('to').value];$(
 $('tabs').addEventListener('click',e=>{const b=e.target.closest('[data-i]');if(!b)return;cur=+b.dataset.i;tabs();render()});
 document.querySelectorAll('input,select').forEach(el=>{el.addEventListener('input',render);el.addEventListener('change',render)});
 $('emW').addEventListener('toggle',()=>{if($('emW').open&&!has('ndate')){const d=new Date();$('ndate').value=`${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}T${pad(d.getHours())}:${pad(d.getMinutes())}`;render()}});
+
+// ---- Extra 1: charge log (stays on this device; saved only if the resident ticks the box) ----
+const LKEY='khadamat.chargelog.v1';
+const num=s=>{s=String(s??'').trim().replace(/[٠-٩]/g,d=>'٠١٢٣٤٥٦٧٨٩'.indexOf(d)).replace(/[٫,]/g,'.');return s!==''&&isFinite(+s)?+s:NaN};
+const fmtN=x=>String(Math.round(x*100)/100);
+const logRowHTML=r=>`<div class="lrow"><div class="f-dt"><label>التاريخ</label><input type="date" class="l-dt" value="${esc(r.d||'')}"></div><div><label>مبلغ الشحن (جنيه)</label><input class="l-amt" inputmode="decimal" value="${esc(r.a||'')}"></div><div><label>المخصوم (جنيه)</label><input class="l-ded" inputmode="decimal" value="${esc(r.x||'')}"></div><button class="btn alt del" type="button" aria-label="حذف الشحنة">حذف</button></div>`;
+const logRows=()=>[...document.querySelectorAll('#logRows .lrow')].map(e=>({d:e.querySelector('.l-dt').value,a:e.querySelector('.l-amt').value,x:e.querySelector('.l-ded').value}));
+function logStats(){let n=0,d=0,a=0;for(const r of logRows()){const x=num(r.x);if(!isNaN(x)){n++;d+=x;const y=num(r.a);if(!isNaN(y))a+=y}}return {n,ded:d,amt:a}}
+function logSeg(){const s=logStats();return s.n?`، وبلغ مجموع ما خُصم من شحناتي حتى تاريخه ${fmtN(s.ded)} جنيه على ${s.n} شحنة`:''}
+function logSave(){try{if($('logKeep').checked)localStorage.setItem(LKEY,JSON.stringify(logRows()));else localStorage.removeItem(LKEY)}catch(e){}}
+function logUpd(re){const s=logStats();$('logSum').textContent=s.n?`المجموع: ${fmtN(s.ded)} جنيه مخصوم على ${s.n} شحنة${s.amt?`، من شحن بمبلغ ${fmtN(s.amt)} جنيه`:''}.`:'أضف شحناتك من واقع الإيصالات، فيُحسب المجموع ويدخل في نص الشكوى.';if(re!==false){logSave();render()}}
+$('logAdd').addEventListener('click',()=>{$('logRows').insertAdjacentHTML('beforeend',logRowHTML({}));logUpd()});
+$('logRows').addEventListener('input',()=>logUpd());$('logRows').addEventListener('change',()=>logUpd());
+$('logRows').addEventListener('click',e=>{const b=e.target.closest('.del');if(b){b.closest('.lrow').remove();logUpd()}});
+$('logKeep').addEventListener('change',logSave);
+$('logClear').addEventListener('click',()=>{try{localStorage.removeItem(LKEY)}catch(e){}$('logRows').innerHTML='';$('logKeep').checked=false;logUpd()});
+try{const s=JSON.parse(localStorage.getItem(LKEY)||'null');if(Array.isArray(s)&&s.length){$('logRows').innerHTML=s.map(logRowHTML).join('');$('logKeep').checked=true;$('logW').open=true}}catch(e){}
+logUpd(false);$('logW').hidden=false;
+
+// ---- Extra 2: follow-up reminder as a calendar file, generated on the device (Blob + <a download>) ----
+const icsEsc=s=>String(s).replace(/\\/g,'\\\\').replace(/;/g,'\\;').replace(/,/g,'\\,').replace(/\r?\n/g,'\\n');
+function icsFold(line){const enc=new TextEncoder();let out='',cur='',n=0;for(const ch of line){const b=enc.encode(ch).length;if(n+b>75){out+=cur+'\r\n ';cur='';n=1}cur+=ch;n+=b}return out+cur}
+const ymd=d=>`${d.getFullYear()}${pad(d.getMonth()+1)}${pad(d.getDate())}`;
+function icsText(days){const d=new Date();d.setHours(10,0,0,0);d.setDate(d.getDate()+days);
+  const nums=[val('prev'),val('nno')].filter(Boolean);
+  const desc=`رقم الوحدة: ${plain(unit())}\nأرقام الشكاوى: ${nums.length?nums.join('، '):'……'}\nإن لم يصل رد، انتقل للمرحلة الثانية في الصفحة`;
+  const L=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//khadamat//followup//AR','CALSCALE:GREGORIAN','METHOD:PUBLISH','BEGIN:VEVENT',
+    `UID:${Date.now().toString(36)}-${Math.random().toString(36).slice(2)}@khadamat`,
+    `DTSTAMP:${new Date().toISOString().replace(/[-:]/g,'').replace(/\.\d+/,'')}`,
+    `DTSTART:${ymd(d)}T100000`,`DTEND:${ymd(d)}T103000`,
+    `SUMMARY:${icsEsc('متابعة شكوى عداد الكهرباء')}`,`DESCRIPTION:${icsEsc(desc)}`,
+    'BEGIN:VALARM','ACTION:DISPLAY',`DESCRIPTION:${icsEsc('متابعة شكوى عداد الكهرباء')}`,'TRIGGER:PT0M','END:VALARM',
+    'END:VEVENT','END:VCALENDAR'];
+  return L.map(icsFold).join('\r\n')+'\r\n'}
+let icsUrl='';
+$('remBtn').addEventListener('click',()=>{if(icsUrl)URL.revokeObjectURL(icsUrl);icsUrl=URL.createObjectURL(new Blob([icsText(+$('remDays').value)],{type:'text/calendar;charset=utf-8'}));$('remBtn').href=icsUrl});
+$('remW').hidden=false;
+
+// ---- Extra 3: QR poster for the building (only when the page is served over http/https) ----
+/* QR Code encoder (byte mode, error correction level M), embedded so the page loads no library and makes no network request.
+ * Adapted from the "QR Code generator library" by Project Nayuki — https://www.nayuki.io/page/qr-code-generator-library
+ * Copyright (c) Project Nayuki. MIT License.
+ * Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation files
+ * (the "Software"), to deal in the Software without restriction, including without limitation the rights to use, copy, modify, merge,
+ * publish, distribute, sublicense, and/or sell copies of the Software, and to permit persons to whom the Software is furnished to do so,
+ * subject to the following conditions: The above copyright notice and this permission notice shall be included in all copies or
+ * substantial portions of the Software.
+ * THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF
+ * MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE
+ * FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION
+ * WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE. */
+const QR=(()=>{
+  const ECC=[-1,10,16,26,18,24,16,18,22,22,26,30,22,22,24,24,28,28,26,26,26,26,28,28,28,28,28,28,28,28,28,28,28,28,28,28,28,28,28,28,28];
+  const NBK=[-1,1,1,1,2,2,4,4,4,5,5,5,8,9,9,10,10,11,13,14,16,17,17,18,20,21,23,25,26,28,29,31,33,35,37,38,40,43,45,47,49];
+  const raw=v=>{let r=(16*v+128)*v+64;if(v>=2){const n=Math.floor(v/7)+2;r-=(25*n-10)*n-55;if(v>=7)r-=36}return r};
+  const dcw=v=>Math.floor(raw(v)/8)-ECC[v]*NBK[v];
+  const mul=(x,y)=>{let z=0;for(let i=7;i>=0;i--){z=(z<<1)^((z>>>7)*0x11D);z^=((y>>>i)&1)*x}return z};
+  const rsDiv=g=>{const r=Array(g).fill(0);r[g-1]=1;let root=1;for(let i=0;i<g;i++){for(let j=0;j<g;j++){r[j]=mul(r[j],root);if(j+1<g)r[j]^=r[j+1]}root=mul(root,2)}return r};
+  const rsRem=(d,dv)=>{const r=dv.map(()=>0);for(const b of d){const f=b^r.shift();r.push(0);dv.forEach((c,i)=>r[i]^=mul(c,f))}return r};
+  const bit=(x,i)=>((x>>>i)&1)!==0;
+  const MF=[(x,y)=>(x+y)%2===0,(x,y)=>y%2===0,(x,y)=>x%3===0,(x,y)=>(x+y)%3===0,(x,y)=>(Math.floor(x/3)+Math.floor(y/2))%2===0,(x,y)=>x*y%2+x*y%3===0,(x,y)=>(x*y%2+x*y%3)%2===0,(x,y)=>((x+y)%2+x*y%3)%2===0];
+  function encode(text){
+    const bytes=[...new TextEncoder().encode(text)];
+    let v=1;while(v<=40&&4+(v<10?8:16)+8*bytes.length>dcw(v)*8)v++;
+    if(v>40)throw new Error('QR: text too long');
+    const bb=[],put=(val,len)=>{for(let i=len-1;i>=0;i--)bb.push((val>>>i)&1)};
+    put(4,4);put(bytes.length,v<10?8:16);bytes.forEach(b=>put(b,8));
+    const cap=dcw(v)*8;put(0,Math.min(4,cap-bb.length));put(0,(8-bb.length%8)%8);
+    for(let p=0xEC;bb.length<cap;p^=0xEC^0x11)put(p,8);
+    const data=[];for(let i=0;i<bb.length;i+=8){let b=0;for(let j=0;j<8;j++)b=(b<<1)|bb[i+j];data.push(b)}
+    const nb=NBK[v],el=ECC[v],rc=Math.floor(raw(v)/8),ns=nb-rc%nb,sl=Math.floor(rc/nb),dv=rsDiv(el),blocks=[];
+    for(let i=0,k=0;i<nb;i++){const d=data.slice(k,k+sl-el+(i<ns?0:1));k+=d.length;const e=rsRem(d,dv);if(i<ns)d.push(0);blocks.push(d.concat(e))}
+    const cw=[];for(let i=0;i<blocks[0].length;i++)blocks.forEach((b,j)=>{if(i!==sl-el||j>=ns)cw.push(b[i])});
+    const N=v*4+17,M=[],F=[];for(let i=0;i<N;i++){M.push(Array(N).fill(false));F.push(Array(N).fill(false))}
+    const set=(x,y,c)=>{M[y][x]=c;F[y][x]=true};
+    for(let i=0;i<N;i++){set(6,i,i%2===0);set(i,6,i%2===0)}
+    for(const [cx,cy] of [[3,3],[N-4,3],[3,N-4]])for(let dy=-4;dy<=4;dy++)for(let dx=-4;dx<=4;dx++){const d=Math.max(Math.abs(dx),Math.abs(dy)),x=cx+dx,y=cy+dy;if(x>=0&&x<N&&y>=0&&y<N)set(x,y,d!==2&&d!==4)}
+    const ap=[];if(v>1){const n=Math.floor(v/7)+2,step=Math.floor((v*8+n*3+5)/(n*4-4))*2;ap.push(6);for(let p=N-7;ap.length<n;p-=step)ap.splice(1,0,p)}
+    ap.forEach((a,i)=>ap.forEach((b,j)=>{if((i===0&&j===0)||(i===0&&j===ap.length-1)||(i===ap.length-1&&j===0))return;for(let dy=-2;dy<=2;dy++)for(let dx=-2;dx<=2;dx++)set(a+dx,b+dy,Math.max(Math.abs(dx),Math.abs(dy))!==1)}));
+    const fmt=mask=>{const d=mask;let r=d;for(let i=0;i<10;i++)r=(r<<1)^((r>>>9)*0x537);const b=(d<<10|r)^0x5412;
+      for(let i=0;i<=5;i++)set(8,i,bit(b,i));set(8,7,bit(b,6));set(8,8,bit(b,7));set(7,8,bit(b,8));for(let i=9;i<15;i++)set(14-i,8,bit(b,i));
+      for(let i=0;i<8;i++)set(N-1-i,8,bit(b,i));for(let i=8;i<15;i++)set(8,N-15+i,bit(b,i));set(8,N-8,true)};
+    fmt(0);
+    if(v>=7){let r=v;for(let i=0;i<12;i++)r=(r<<1)^((r>>>11)*0x1F25);const b=v<<12|r;for(let i=0;i<18;i++){const c=bit(b,i),a=N-11+i%3,q=Math.floor(i/3);set(a,q,c);set(q,a,c)}}
+    let i=0;for(let right=N-1;right>=1;right-=2){if(right===6)right=5;for(let vert=0;vert<N;vert++)for(let j=0;j<2;j++){const x=right-j,up=((right+1)&2)===0,y=up?N-1-vert:vert;if(!F[y][x]&&i<cw.length*8){M[y][x]=bit(cw[i>>>3],7-(i&7));i++}}}
+    const apply=m=>{for(let y=0;y<N;y++)for(let x=0;x<N;x++)if(!F[y][x]&&MF[m](x,y))M[y][x]=!M[y][x]};
+    const runs=l=>{let s=0,run=1;for(let k=1;k<=l.length;k++){if(k<l.length&&l[k]===l[k-1])run++;else{if(run>=5)s+=run-2;run=1}}return s};
+    const pat=l=>{const t=l.map(b=>b?1:0).join('');let s=0;for(let k=0;k+11<=t.length;k++){const u=t.substr(k,11);if(u==='10111010000'||u==='00001011101')s+=40}return s};
+    const penalty=()=>{let p=0;for(let y=0;y<N;y++)p+=runs(M[y])+pat(M[y]);for(let x=0;x<N;x++){const c=M.map(r=>r[x]);p+=runs(c)+pat(c)}
+      for(let y=0;y<N-1;y++)for(let x=0;x<N-1;x++){const c=M[y][x];if(c===M[y][x+1]&&c===M[y+1][x]&&c===M[y+1][x+1])p+=3}
+      let dk=0;M.forEach(r=>r.forEach(b=>{if(b)dk++}));const t=N*N;return p+(Math.ceil(Math.abs(dk*20-t*10)/t)-1)*10};
+    let best=0,bp=Infinity;for(let m=0;m<8;m++){apply(m);fmt(m);const p=penalty();if(p<bp){bp=p;best=m}apply(m)}
+    apply(best);fmt(best);return M}
+  function svg(text){const M=encode(text),N=M.length,q=4;let d='';for(let y=0;y<N;y++)for(let x=0;x<N;x++)if(M[y][x])d+=`M${x+q},${y+q}h1v1h-1z`;
+    return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${N+2*q} ${N+2*q}" shape-rendering="crispEdges" role="img" aria-label="QR"><rect width="100%" height="100%" fill="#fff"/><path d="${d}" fill="#000"/></svg>`}
+  return {encode,svg}})();
+const pageUrl=()=>location.href.split('#')[0];
+if(/^https?:$/.test(location.protocol))$('posterW').hidden=false;
+$('posterBtn').addEventListener('click',()=>{const u=pageUrl();$('qr').innerHTML=QR.svg(u);$('purl').textContent=u;document.body.classList.add('pmode');
+  if(!$('pgA5')){const s=document.createElement('style');s.id='pgA5';s.textContent='@page{size:A5 portrait;margin:10mm}';document.head.appendChild(s)}scrollTo(0,0)});
+$('posterClose').addEventListener('click',()=>{document.body.classList.remove('pmode');const s=$('pgA5');if(s)s.remove();$('posterW').scrollIntoView()});
+
 buildList();tabs();render();
 
 </script>
