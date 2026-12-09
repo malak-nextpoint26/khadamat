@@ -1,8 +1,8 @@
 # Tests for the three extras from IDEAS.md:
 #  1) charge log: two rows -> total + sentence appended to ded() in the complaint link; delete; optional local save + clear
 #  2) follow-up reminder: .ics text is valid (BEGIN:VCALENDAR ... END:VCALENDAR), date = today + N days, download works
-#  3) QR poster: hidden on file://, shown on http(s); decoding the generated QR gives location.href without the hash; print shows only the poster
-# Usage: python test_extras.py <path-or-url>      (a local path is also served over a temporary local HTTP server for part 3)
+#  3) the embedded QR encoder: round-trip of texts of many lengths (QR versions 1..~15). The share section and A5 print: test_share.py
+# Usage: python test_extras.py <path-or-url>
 # Test-only dependencies: playwright, zxing-cpp, pillow (never loaded by the page).
 import sys,os,io,re,datetime,threading,functools,http.server,urllib.parse
 sys.path.insert(0,os.path.dirname(os.path.abspath(__file__)))
@@ -20,19 +20,6 @@ def unfold(t): return t.replace('\r\n ','')
 def decode_png(png):
   img=Image.open(io.BytesIO(png)).convert('L'); r=zxingcpp.read_barcodes(img)
   return [x.text for x in r]
-
-# serve a local file over http for the poster test
-http_url=None; srv=None
-if url.startswith('file:'):
-  path=urllib.parse.unquote(urllib.parse.urlparse(url).path).lstrip('/') if os.name=='nt' else urllib.parse.unquote(urllib.parse.urlparse(url).path)
-  d,fn=os.path.split(os.path.abspath(path))
-  class Q(http.server.SimpleHTTPRequestHandler):
-    def log_message(self,*a): pass
-  srv=http.server.ThreadingHTTPServer(('127.0.0.1',0),functools.partial(Q,directory=d))
-  threading.Thread(target=srv.serve_forever,daemon=True).start()
-  http_url=f'http://127.0.0.1:{srv.server_address[1]}/{fn}'
-else:
-  http_url=url
 
 with sync_playwright() as p:
   for eng,dev in [('chromium','Pixel 7'),('webkit','iPhone 13')]:
@@ -90,27 +77,6 @@ with sync_playwright() as p:
     d=dl.value; pth=d.path(); data=open(pth,'rb').read().decode('utf-8')
     want=(datetime.date.today()+datetime.timedelta(days=14)).strftime('%Y%m%d')
     check(tag,'ics: download via Blob + <a download>',d.suggested_filename.endswith('.ics') and f'DTSTART:{want}T100000' in unfold(data) and pg.get_attribute('#remBtn','href').startswith('blob:'),d.suggested_filename)
-    # ---------- 3) QR poster ----------
-    if url.startswith('file:'):
-      check(tag,'poster: button hidden on file://',not pg.locator('#posterBtn').is_visible())
-    pg.goto(http_url+'#top'); pg.wait_for_timeout(100)
-    check(tag,'poster: button visible on http(s)',pg.locator('#posterBtn').is_visible())
-    pg.click('#posterBtn')
-    expect=pg.evaluate('location.href.split("#")[0]')
-    check(tag,'poster: overlay shown, rest hidden',pg.locator('#poster').is_visible() and not pg.locator('.hero').is_visible() and not pg.locator('#out').is_visible())
-    pg.evaluate("document.querySelector('#qr svg').style.width='400px'")
-    texts=decode_png(pg.locator('#qr svg').screenshot())
-    check(tag,'poster: QR decodes to page URL (no hash)',texts==[expect],(texts,expect))
-    check(tag,'poster: URL printed under QR',pg.locator('#purl').inner_text()==expect)
-    pg.emulate_media(media='print')
-    check(tag,'poster: print shows poster only',pg.locator('#qr svg').is_visible() and not pg.locator('#poster .pbar').is_visible() and not pg.locator('.hero').is_visible() and not pg.locator('footer').is_visible() and pg.evaluate("!!document.getElementById('pgA5')"))
-    if eng=='chromium':
-      pdf=pg.pdf(prefer_css_page_size=True)
-      pages=len(re.findall(rb'/Type\s*/Page[^s]',pdf)); mb=re.search(rb'/MediaBox\s*\[\s*0 0 ([\d.]+) ([\d.]+)',pdf)
-      size=(round(float(mb.group(1))),round(float(mb.group(2)))) if mb else None
-      check(tag,'poster: prints on one A5 page',pages==1 and size==(420,595),(pages,size))
-    pg.emulate_media(media='screen'); pg.click('#posterClose')
-    check(tag,'poster: close restores page',pg.locator('.hero').is_visible() and not pg.locator('#poster').is_visible() and not pg.evaluate("!!document.getElementById('pgA5')"))
     if eng=='chromium':
       # encoder check across versions 1..~15 with varied content
       for s in ['a','https://x.io/','https://malak-nextpoint26.github.io/khadamat/','https://example.com/'+'p'*60+'?q=1&r=2','https://example.org/'+'x'*150,'نص عربي '+'z'*250]:
@@ -119,5 +85,4 @@ with sync_playwright() as p:
         check(tag,f'QR encoder roundtrip len {len(s.encode())}',texts==[s])
     check(tag,'no page errors',not errs,errs)
     c.close(); b.close()
-if srv: srv.shutdown()
 print('FAILS',bad); sys.exit(1 if bad else 0)

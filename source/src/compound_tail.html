@@ -7,12 +7,34 @@
   <li>الملف صار ملكك على جهازك: احتفظ به، وعدّل في الكلام كما تحب قبل الإرسال أو الطباعة، وشاركه مع من تريد.</li>
   <li>وإن ظهرت لنا كجيران فكرة أفضل أو ملاحظة، نطوّره معاً.</li>
 </ul></section>
-<div id="posterW" class="noprint" hidden><button class="btn alt big" type="button" id="posterBtn">🖨️ ملصق للمصعد/لوحة الإعلانات</button></div>
+<section id="share" class="noprint">
+  <h2><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.6 13.5l6.8 4M15.4 6.5l-6.8 4"/></svg>انشر لمساعدة جيرانك</h2>
+  <p class="lead">كل جار يستفيد يقوّي موقف الجميع. أرسل الرابط في جروب عمارتك.</p>
+  <p id="shareMsg" hidden>بوابة ملاك نيكست بوينت 🔌
+دليل عملي لطلبات الكهرباء والعدادات الكودية: خطوات واضحة، ورسائل جاهزة لكل وحدة، وآخر الأخبار بروابطها. لا تجمع أي بيانات.
+{URL}
+انشره لمساعدة جيرانك.</p>
+  <div class="sh-grid">
+    <div class="sh-act">
+      <a class="btn wa" id="shWa" href="__SHARE_WA__" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 0 0-7.8 13.5L3 21l4.6-1.2A9 9 0 1 0 12 3z"/><path d="M8.8 8.6c.2-.5.5-.5.8-.5h.5c.2 0 .4.1.5.4l.7 1.6c.1.2 0 .4-.1.6l-.5.6c-.1.1-.1.3 0 .5.6 1 1.4 1.8 2.5 2.4.2.1.4.1.5-.1l.6-.7c.2-.2.4-.2.6-.1l1.6.8c.2.1.3.3.3.5 0 .9-.6 1.7-1.6 1.9-1 .2-2.4-.2-4-1.5-1.7-1.4-2.7-3-2.9-4.2-.1-.6 0-1.3.5-1.8z" class="fill"/></svg>مشاركة في واتساب</a>
+      <div class="sh-row">
+        <button class="btn alt" type="button" id="shNative" hidden><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12M7.5 7.5 12 3l4.5 4.5M5 13v6a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6"/></svg>مشاركة…</button>
+        <button class="btn alt" type="button" id="shCopy" hidden><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg><span>نسخ الرابط</span></button>
+      </div>
+    </div>
+    <div class="qrcard">
+      <div id="shQr"></div>
+      <a class="shl" id="shLink" href="__SITE_URL__">امسح للدخول، أو اضغط هنا</a>
+      <button class="btn sm" type="button" id="shPrint" hidden><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 9V3h10v6M7 17H5a2 2 0 0 1-2-2v-4a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v4a2 2 0 0 1-2 2h-2"/><rect x="7" y="14" width="10" height="7" rx="1"/></svg>طباعة</button>
+    </div>
+  </div>
+</section>
 </div>
 <footer><b>إخلاء مسؤولية:</b> معلومات عامة للتوعية، وليست استشارة قانونية. الصفحة لا تجمع بيانات ولا تتصل بأي خادم، وكل مستخدم مسؤول عمّا يكتبه ويرسله. المصادر مذكورة مع روابطها في «عناوين وأخبار». يُرجى التحقق من العناوين والأرقام قبل الاستخدام. آخر تحديث: 9 ديسمبر 2026.</footer>
 <div id="poster">
   <div class="pbar noprint"><button class="btn" type="button" onclick="window.print()">طباعة</button><button class="btn alt" type="button" id="posterClose">إغلاق</button></div>
-  <h1 class="pt1">طريقة التعامل مع مديونية عدادات الكهرباء</h1>
+  <h1 class="pt1">بوابة ملاك نيكست بوينت</h1>
+  <p class="pt2">دليل طلبات الكهرباء والعدادات الكودية</p>
   <ul><li>امسح الرمز بكاميرا الجوال لتفتح الصفحة.</li><li>املأ بياناتك، فتمتلئ الرسائل والطلبات تلقائياً.</li><li>كل وحدة ترسل عن نفسها، وبالمستندات.</li></ul>
   <div id="qr"></div>
   <p class="purl" id="purl"></p>
@@ -187,7 +209,7 @@ let icsUrl='';
 $('remBtn').addEventListener('click',()=>{if(icsUrl)URL.revokeObjectURL(icsUrl);icsUrl=URL.createObjectURL(new Blob([icsText(+$('remDays').value)],{type:'text/calendar;charset=utf-8'}));$('remBtn').href=icsUrl});
 $('remW').hidden=false;
 
-// ---- Extra 3: QR poster for the building (only when the page is served over http/https) ----
+// ---- QR code for the share section and the printable A5 sign ----
 /* QR Code encoder (byte mode, error correction level M), embedded so the page loads no library and makes no network request.
  * Adapted from the "QR Code generator library" by Project Nayuki — https://www.nayuki.io/page/qr-code-generator-library
  * Copyright (c) Project Nayuki. MIT License.
@@ -245,11 +267,28 @@ const QR=(()=>{
   function svg(text){const M=encode(text),N=M.length,q=4;let d='';for(let y=0;y<N;y++)for(let x=0;x<N;x++)if(M[y][x])d+=`M${x+q},${y+q}h1v1h-1z`;
     return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${N+2*q} ${N+2*q}" shape-rendering="crispEdges" role="img" aria-label="QR"><rect width="100%" height="100%" fill="#fff"/><path d="${d}" fill="#000"/></svg>`}
   return {encode,svg}})();
-const pageUrl=()=>location.href.split('#')[0];
-if(/^https?:$/.test(location.protocol))$('posterW').hidden=false;
-$('posterBtn').addEventListener('click',()=>{const u=pageUrl();$('qr').innerHTML=QR.svg(u);$('purl').textContent=u;document.body.classList.add('pmode');
-  if(!$('pgA5')){const s=document.createElement('style');s.id='pgA5';s.textContent='@page{size:A5 portrait;margin:10mm}';document.head.appendChild(s)}scrollTo(0,0)});
-$('posterClose').addEventListener('click',()=>{document.body.classList.remove('pmode');const s=$('pgA5');if(s)s.remove();$('posterW').scrollIntoView()});
+
+// ---- «انشر لمساعدة جيرانك»: WhatsApp link, native share sheet, copy link, QR card, A5 print ----
+const SITE='__SITE_URL__';
+// the published address without hash or query (drops tracking params such as fbclid); a local copy shares the public address
+const shareUrl=()=>/^https?:$/.test(location.protocol)?location.origin+location.pathname:SITE;
+const shareMsg=u=>$('shareMsg').textContent.replace('{URL}',u);
+function shareInit(){const u=shareUrl();
+  $('shWa').href='https://wa.me/?text='+encodeURIComponent(shareMsg(u));
+  $('shLink').href=u;$('shQr').innerHTML=QR.svg(u);
+  $('shCopy').hidden=false;$('shPrint').hidden=false;
+  if(typeof navigator.share==='function')$('shNative').hidden=false}
+// called directly inside the tap (no await before it), as iOS requires
+$('shNative').addEventListener('click',()=>{const u=shareUrl();
+  navigator.share({title:'بوابة ملاك نيكست بوينت — دليل طلبات الكهرباء',text:shareMsg(u).replace(u+'\n',''),url:u}).catch(()=>{})});
+let copyT=0;
+$('shCopy').addEventListener('click',()=>{const ok=copyText(shareUrl()),s=$('shCopy').querySelector('span');
+  s.textContent=ok?'✓ نُسخ الرابط':'لم يُنسخ: اضغط مطولاً على الرابط';clearTimeout(copyT);copyT=setTimeout(()=>{s.textContent='نسخ الرابط'},2500)});
+function posterOpen(){const u=shareUrl();$('qr').innerHTML=QR.svg(u);$('purl').textContent=u;document.body.classList.add('pmode');
+  if(!$('pgA5')){const s=document.createElement('style');s.id='pgA5';s.textContent='@page{size:A5 portrait;margin:10mm}';document.head.appendChild(s)}scrollTo(0,0)}
+$('shPrint').addEventListener('click',()=>{posterOpen();window.print()});
+$('posterClose').addEventListener('click',()=>{document.body.classList.remove('pmode');const s=$('pgA5');if(s)s.remove();$('share').scrollIntoView()});
+shareInit();
 
 buildList();tabs();render();
 

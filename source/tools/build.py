@@ -12,6 +12,14 @@ MONTHS=['يناير','فبراير','مارس','أبريل','مايو','يوني
 bd=datetime.date.fromisoformat(os.environ['BUILD_DATE']) if os.environ.get('BUILD_DATE') else datetime.date.today()
 out=out.replace('__BUILD_DATE__',f'{bd.day} {MONTHS[bd.month-1]} {bd.year}')
 assert '__BUILD_DATE__' not in out
+# home-screen icon (inline data: so opening the page makes no request), public address, and the no-JS WhatsApp share link
+import html as _html
+sys.path.insert(0,os.path.dirname(os.path.abspath(__file__)))
+from site_config import SITE_URL
+out=out.replace('__ICON__',base64.b64encode(open(S+'icon.png','rb').read()).decode()).replace('__SITE_URL__',SITE_URL)
+m=re.search(r'<p id="shareMsg" hidden>(.*?)</p>',out,re.S); assert m,'shareMsg missing'
+out=out.replace('__SHARE_WA__','https://wa.me/?text='+urllib.parse.quote(_html.unescape(m.group(1)).replace('{URL}',SITE_URL),safe=''))
+assert not re.search(r'__[A-Z_]+__',out),re.search(r'__[A-Z_]+__',out)
 # percent-encode non-ASCII characters inside href values
 out=re.sub(r'href="([^"]*)"',lambda m:'href="'+urllib.parse.quote(m.group(1),safe=":/?&=%#@+,;~!*'()-._")+'"',out)
 open(sys.argv[1],'w',encoding='utf-8',newline='\n').write(out)

@@ -4,8 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="light dark">
-<link rel="icon" href="data:,">
-<title>طريقة التعامل مع مديونية عدادات الكهرباء — شكراً للأستاذ حسن عواد</title>
+<link rel="icon" type="image/png" href="data:image/png;base64,__ICON__">
+<link rel="apple-touch-icon" href="data:image/png;base64,__ICON__">
+<meta name="apple-mobile-web-app-title" content="ملاك نيكست بوينت">
+<meta name="theme-color" content="#0b3c48">
+<title>بوابة ملاك نيكست بوينت — دليل طلبات الكهرباء</title>
 <style>
 :root{--ink:#1b2430;--mut:#5d6a79;--line:#e1e6ec;--card:#fff;--bg:#f4f6f7;--acc:#0f4c5c;--acc2:#16697a;--onacc:#fff;--soft:#eef5f6;--warn:#9a3412;--warnbg:#fff7ed;--warnln:#fed7aa;--red:#991b1b;--redbg:#fef2f2;--redln:#fca5a5;--okbg:#f0fdf4;--okln:#86efac}
 @media (prefers-color-scheme:dark){:root{--ink:#e6ebf0;--mut:#9fb0c0;--line:#2c3742;--card:#18212a;--bg:#0f161c;--acc:#5fb3c4;--acc2:#7cc6d4;--onacc:#062a33;--soft:#1d2b33;--warn:#fdba74;--warnbg:#2a1d12;--warnln:#7c4a1e;--red:#fca5a5;--redbg:#2a1515;--redln:#7f2a2a;--okbg:#12241a;--okln:#2f6b45}}
@@ -123,7 +126,39 @@ body.pmode #poster{display:block;background:#fff;color:#111;min-height:100vh;pad
 #poster .pbar{display:flex;gap:8px;justify-content:center;margin-bottom:10px}
 #poster .pbar .btn{flex:0 1 160px;background:#0f4c5c;color:#fff}
 #poster .pbar .btn.alt{background:#fff;color:#0f4c5c;border:1px solid #0f4c5c}
-#poster .pt1{font-size:24px;line-height:1.5;margin:6px 0 10px;color:#0b3c48}
+#poster .pt1{font-size:26px;line-height:1.4;margin:6px 0 2px;color:#0b3c48}
+#poster .pt2{font-size:17px;margin:0 0 12px;color:#16697a;font-weight:700}
+/* inline links inside text (phones, map pins, sources): a finger-sized tap area (>=44px) without moving the text */
+section a:not([class]){position:relative;z-index:1;display:inline-block;padding:11px 6px;margin:-11px -6px;line-height:inherit}
+section a[href^="tel:"]{padding-inline:4px;margin-inline:-4px;min-width:44px;text-align:center}
+section a[href*="google.com/maps"]{padding-inline:6px 18px;margin-inline:-6px -18px}
+/* header share shortcut */
+.hero .wrap{position:relative}
+.hero h1{padding-left:52px}
+.shareico{position:absolute;top:0;left:10px;width:44px;height:44px;border-radius:22px;display:grid;place-items:center;background:#0000002e;border:1px solid #ffffff73;color:#fff}
+.shareico svg,svg.ic{fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.shareico svg circle{fill:currentColor;stroke:none}
+/* «انشر لمساعدة جيرانك» */
+#share{scroll-margin-top:12px;position:relative;overflow:hidden;border-color:var(--acc2);background:linear-gradient(155deg,var(--soft) 0%,var(--card) 62%);padding-top:18px}
+#share::before{content:"";position:absolute;top:0;left:0;right:0;height:4px;background:linear-gradient(90deg,#5fb3c4,#16697a,#15803d)}
+#share h2{display:flex;align-items:center;gap:8px;font-size:18px;margin-bottom:2px}
+#share h2 svg.ic{width:22px;height:22px}
+#share h2 svg.ic circle{fill:currentColor;stroke:none}
+#share .lead{margin:0 0 12px;font-size:14.5px;color:var(--ink)}
+.sh-grid{display:grid;gap:16px;grid-template-columns:1fr;align-items:center}
+.btn.wa{display:flex;width:100%;gap:10px;min-height:56px;margin-top:0;border-radius:14px;background:#15803d;color:#fff;font-size:17px;box-shadow:0 6px 18px #15803d40}
+.btn.wa svg{width:24px;height:24px;flex:none;fill:none;stroke:#fff;stroke-width:1.8;stroke-linejoin:round}
+.btn.wa svg .fill{fill:#fff;stroke:none}
+.btn.wa:active{transform:translateY(1px)}
+.sh-row{display:flex;gap:8px;flex-wrap:wrap}
+.sh-row .btn{flex:1 1 130px;display:inline-flex;align-items:center;justify-content:center;gap:6px}
+.sh-row svg.ic,.qrcard svg.ic{width:18px;height:18px;flex:none}
+.qrcard{justify-self:center;width:100%;max-width:240px;background:#fff;color:#111;border:1px solid #d6dde3;border-radius:16px;padding:14px 14px 10px;text-align:center;box-shadow:0 10px 26px #0b3c4824}
+.qrcard #shQr svg{display:block;width:100%;max-width:184px;height:auto;margin:0 auto}
+.qrcard #shQr:empty{display:none}
+.qrcard a.shl{display:inline-flex;align-items:center;justify-content:center;min-height:44px;color:#0f4c5c;font-weight:700;font-size:14px;text-decoration:underline;text-underline-offset:3px}
+.qrcard .btn.sm{display:inline-flex;align-items:center;gap:6px;margin-top:2px;padding:0 16px;font-size:13px;background:#fff;color:#0f4c5c;border:1px solid #c3ced7}
+@media (min-width:640px){.sh-grid{grid-template-columns:1fr 230px}}
 #poster ul{list-style:none;padding:0;margin:0 auto 14px;font-size:18px;line-height:1.9;max-width:520px}
 #poster #qr svg{display:block;width:min(78vw,300px);height:auto;margin:0 auto}
 #poster .purl{direction:ltr;font-family:Consolas,monospace;font-size:13px;word-break:break-all;margin:8px 0 0;color:#333}
@@ -136,6 +171,7 @@ body.pmode #poster{display:block;background:#fff;color:#111;min-height:100vh;pad
 <div class="nojs" id="nojs"><b>⚠ أنت تشاهد الملف في «المعاينة»</b>المعاينة داخل واتساب لا تشغّل الأزرار ولا تملأ الخطابات. افتح الملف في المتصفح: على أندرويد اضغط ⋮ ثم «فتح بواسطة» واختر Chrome. على iPhone استعمل «الرسائل الجاهزة» التي تحت هذا التنبيه مباشرة. أما «عناوين وأخبار» فتجدها في آخر الصفحة، وتصل إليها بالتمرير للأسفل.</div>
 <div class="wrap">__STATIC__</div>
 <div class="hero"><div class="wrap">
+  <a class="shareico" href="#share" aria-label="انشر لمساعدة جيرانك" title="انشر لمساعدة جيرانك"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.6 13.5l6.8 4M15.4 6.5l-6.8 4"/></svg></a>
   <h1>طريقة التعامل مع مديونية عدادات الكهرباء</h1>
   <a class="updlink" href="#updates">🔔 تحديثات قادمة</a>
   <p>شكراً للأستاذ حسن عواد، مدير الشؤون القانونية، على التوضيح. املأ بياناتك مرة واحدة، فتمتلئ كل الرسائل والطلبات تلقائياً.</p>
