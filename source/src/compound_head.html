@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<title>طريقة التعامل مع مديونية عدادات الكهرباء — شكراً للأستاذ حسن عواد</title>
+<style>
+:root{--ink:#1b2430;--mut:#5d6a79;--line:#e1e6ec;--card:#fff;--bg:#f4f6f7;--acc:#0f4c5c;--acc2:#16697a;--soft:#eef5f6;--warn:#9a3412;--warnbg:#fff7ed;--warnln:#fed7aa;--red:#991b1b;--redbg:#fef2f2;--redln:#fca5a5;--okbg:#f0fdf4;--okln:#86efac}
+@media (prefers-color-scheme:dark){:root{--ink:#e6ebf0;--mut:#9fb0c0;--line:#2c3742;--card:#18212a;--bg:#0f161c;--acc:#5fb3c4;--acc2:#7cc6d4;--soft:#1d2b33;--warn:#fdba74;--warnbg:#2a1d12;--warnln:#7c4a1e;--red:#fca5a5;--redbg:#2a1515;--redln:#7f2a2a;--okbg:#12241a;--okln:#2f6b45}}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;font-family:"Noto Naskh Arabic","Geeza Pro","Segoe UI",Tahoma,"Traditional Arabic",sans-serif;background:var(--bg);color:var(--ink);line-height:1.8;font-size:15px}
+h1,h2,.btn,.tab,summary,label,.kufi{font-family:"Noto Kufi Arabic","Geeza Pro","Segoe UI",Tahoma,sans-serif}
+.hero{background:linear-gradient(135deg,#0b3c48,#16697a 65%,#2a9d8f);color:#fff;padding:calc(16px + env(safe-area-inset-top)) 14px 14px}
+.hero h1{margin:0 0 4px;font-size:17px;line-height:1.6;font-weight:700}
+.hero p{margin:0;opacity:.92;font-size:13px}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.chips span{font-size:11.5px;background:#ffffff26;border-radius:12px;padding:2px 9px}
+.wrap{max-width:820px;margin:0 auto;padding:0 10px}
+section{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px;margin:10px 0}
+h2{font-size:15px;margin:0 0 8px;color:var(--acc);font-weight:700}
+blockquote{margin:10px 0;padding:8px 12px;border-inline-start:4px solid var(--acc2);background:var(--soft);border-radius:8px;font-family:"Traditional Arabic","Amiri","Al Nile","Noto Naskh Arabic",serif;font-size:16px}
+.meta{font-size:12.5px;color:var(--mut)}
+.shot{display:block;max-width:300px;width:100%;margin:10px auto;border-radius:12px;border:1px solid var(--line)}
+.hash{font-family:Consolas,monospace;font-size:10.5px;word-break:break-all;color:var(--mut);direction:ltr;text-align:left}
+.pt{padding:9px 0;border-top:1px solid var(--line)}
+.pt:first-of-type{border-top:0}
+.pt b{color:var(--acc)}
+.box-ok{background:var(--okbg);border:1px solid var(--okln);border-radius:10px;padding:10px}
+.red{background:var(--redbg);border-color:var(--redln)}
+.red h2{color:var(--red)}
+.warn{background:var(--warnbg);border-color:var(--warnln)}
+.warn h2{color:var(--warn)}
+details.step,details.em{border:1px solid var(--line);border-radius:10px;margin:8px 0;padding:0 10px}
+details summary{cursor:pointer;padding:9px 0;font-weight:700;font-size:13.5px;list-style:none}
+details summary::-webkit-details-marker{display:none}
+details.step summary::before{content:attr(data-n);display:inline-grid;place-items:center;min-width:24px;height:24px;border-radius:12px;background:var(--acc);color:#fff;margin-inline-end:8px;font-size:12px;padding:0 6px}
+details.em{border-color:var(--redln);background:var(--redbg)}
+details.em summary{color:var(--red)}
+details div.in{padding:0 0 10px}
+ul,ol{margin:4px 0;padding-inline-start:20px}
+label{display:block;font-size:11.5px;color:var(--mut);margin-top:8px}
+input,select,textarea{width:100%;border:1px solid var(--line);border-radius:9px;padding:9px;font:inherit;font-size:16px;background:var(--card);color:var(--ink)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:0 8px}
+.g3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:0 8px}
+.full{grid-column:1/-1}
+.tabs{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0}
+.tab{border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:16px;padding:5px 11px;cursor:pointer;font-size:12.5px}
+.tab.on{background:var(--acc);color:#fff;border-color:var(--acc)}
+.btn{background:var(--acc);color:#fff;border:0;border-radius:10px;padding:10px 14px;font-size:14px;font-weight:700;cursor:pointer;margin-top:8px}
+.btn.alt{background:transparent;color:var(--acc);border:1px solid var(--acc)}
+.btn.big{width:100%;padding:12px}
+.row{display:flex;gap:8px;flex-wrap:wrap}
+.row .btn{flex:1;min-width:120px}
+#letter{background:#fff;color:#111;border:1px solid #cfd6de;border-radius:6px;padding:22px 18px;margin-top:10px;font-family:"Traditional Arabic","Simplified Arabic","Amiri","Al Nile","Noto Naskh Arabic","Geeza Pro",serif;font-size:16.5px;line-height:2}
+#letter p{margin:0 0 9px;text-align:justify}
+#letter .c{text-align:center}
+#letter .sig{margin-top:16px;text-align:left;line-height:2.1}
+#preview{font-size:13px;height:140px;font-family:inherit}
+.sl{border-top:1px solid #8883;padding:10px 0}
+.sl h4{margin:0 0 6px;font-size:15px}
+.sl .row{align-items:stretch}
+.sl a.btn,#send{text-decoration:none;text-align:center;display:flex;align-items:center;justify-content:center}
+.sl.done h4::after{content:" ✓";color:#1a7f37}
+.sl.done a.btn{opacity:.75}
+.sl .g{font-size:13px;color:var(--acc);font-weight:700;margin:12px 0 0}
+footer{color:var(--mut);font-size:11.5px;text-align:center;padding:14px 12px calc(24px + env(safe-area-inset-bottom))}
+.newsbtn{display:inline-block;margin-top:10px;background:#fff;color:#0b3c48;border-radius:20px;padding:6px 14px;font-weight:700;font-size:13.5px;text-decoration:none;font-family:"Noto Kufi Arabic","Geeza Pro","Segoe UI",Tahoma,sans-serif}
+#news{display:block;margin-top:24px}
+body:has(#news:target)>*:not(#news){display:none!important}
+a.back{display:inline-block;text-decoration:none}
+a.btn{text-decoration:none;text-align:center}
+.nojs{background:#fff4d6;color:#5a4300;border-bottom:2px solid #e0b84a;padding:10px 14px;font-size:14.5px;line-height:1.7}
+.nojs b{display:block;font-size:15.5px}
+#static{border:2px solid #e0b84a}
+#static h3{margin:14px 0 6px;font-size:15.5px}
+.sitem{border-top:1px solid #8883;padding:10px 0}
+.sitem>b{display:block;margin-bottom:6px}
+.sitem a.btn{display:block}
+.sitem pre{white-space:pre-wrap;font:inherit;font-size:13.5px;background:#8881;padding:8px;border-radius:8px}
+@media (prefers-color-scheme:dark){.nojs{background:#3a3010;color:#ffe9a8;border-color:#8a6d1c}}
+.nhead{position:sticky;top:0;z-index:5;background:linear-gradient(135deg,#0b3c48,#16697a);color:#fff;padding:calc(10px + env(safe-area-inset-top)) 12px 10px}
+.nhead .wrap{display:flex;align-items:center;gap:10px}
+.nhead h1{margin:0;font-size:15.5px;flex:1}
+.back{background:#ffffff26;color:#fff;border:0;border-radius:16px;padding:5px 12px;font:inherit;font-size:13px;cursor:pointer}
+.item{border-top:1px solid var(--line);padding:10px 0}
+.item:first-of-type{border-top:0}
+.item h3{margin:2px 0 4px;font-size:14.5px;line-height:1.7}
+.src{font-size:12px;color:var(--mut)}
+.lbl{display:inline-block;font-size:10.5px;border-radius:8px;padding:0 7px;margin-inline-start:4px;border:1px solid var(--line);background:var(--soft);color:var(--ink)}
+.l-off{background:var(--okbg);border-color:var(--okln)}
+.l-un{background:var(--warnbg);border-color:var(--warnln)}
+.l-no{background:var(--redbg);border-color:var(--redln)}
+a.rd{display:inline-block;margin-top:3px;font-size:12.5px;font-weight:700;color:var(--acc);text-decoration:none}
+table.ref{width:100%;border-collapse:collapse;font-size:13px}
+table.ref td,table.ref th{border-top:1px solid var(--line);padding:7px 4px;vertical-align:top;text-align:start}
+table.ref th{font-size:11.5px;color:var(--mut);font-weight:400}
+.dir li{margin-bottom:6px}
+@media print{body{background:#fff;color:#000}.hero,section:not(#out),footer,.noprint{display:none!important}#out{border:0;padding:0;margin:0}#letter{border:0;padding:0;font-size:15pt}}
+</style>
+</head>
+<body id="top">
+<div class="nojs" id="nojs"><b>⚠ أنت تشاهد الملف في «المعاينة»</b>المعاينة داخل واتساب لا تشغّل الأزرار ولا تملأ الخطابات. افتح الملف في المتصفح: على أندرويد اضغط ⋮ ثم «فتح بواسطة» واختر Chrome. على iPhone استعمل «الرسائل الجاهزة» التي تحت هذا التنبيه مباشرة. أما «عناوين وأخبار» فتجدها في آخر الصفحة، وتصل إليها بالتمرير للأسفل.</div>
+<div class="wrap">__STATIC__</div>
+<div class="hero"><div class="wrap">
+  <h1>طريقة التعامل مع مديونية عدادات الكهرباء</h1>
+  <p>شكراً للأستاذ حسن عواد، مدير الشؤون القانونية، على التوضيح. املأ بياناتك مرة واحدة، فتمتلئ كل الرسائل والطلبات تلقائياً.</p>
+  <div class="chips"><span>شكوى مديونية</span><span>إثبات شحن اضطراري</span><span>طلب مطبوع لإيرادات المقطم</span></div>
+  <a class="newsbtn" href="#news">📰 عناوين وأخبار</a>
+</div></div>
+<div class="wrap">
+
+<section id="out">
+  <div class="noprint">
+    <h2>بياناتك</h2>
+    <div class="grid">
+      <div class="full"><label>الاسم الكامل</label><input id="name" autocomplete="name"></div>
+      <div><label>الرقم القومي (أو جواز السفر)</label><input id="idn" inputmode="numeric" dir="ltr"></div>
+      <div><label>الهاتف</label><input id="phone" inputmode="tel" autocomplete="tel" dir="ltr"></div>
+    </div>
+    <div class="g3">
+      <div><label>البرج</label><select id="tw"></select></div>
+      <div><label>الدور</label><select id="fl"></select></div>
+      <div><label>الشقة</label><select id="ap"></select></div>
+    </div>
+    <div id="apoW" style="display:none"><label>رقم الوحدة</label><input id="apo"></div>
+    <div class="grid">
+      <div><label>صفتك</label><select id="role"><option>مالك الوحدة</option><option>مفوَّض من مالك الوحدة</option><option>مستأجر الوحدة</option></select></div>
+      <div><label>رقم العداد (من الكارت)</label><input id="meter" inputmode="numeric" dir="ltr"></div>
+      <div><label>المديونية الظاهرة (جنيه)</label><input id="d1" inputmode="numeric"></div>
+      <div><label>الخصم المتكرر (جنيه)</label><input id="dm" inputmode="numeric"></div>
+      <div><label>فروق المرافق (اختياري)</label><select id="fm"><option value="">لا أذكرها</option><option value="paid">أوفيتُ بالتزاماتي</option><option value="inst">أسددها بالأقساط المقررة</option></select></div>
+      <div><label>الشحن متوقف؟</label><select id="stop"><option value="">لا</option><option value="1">نعم، حتى السداد</option></select></div>
+      <div><label>رقم شكوى سابقة (إن وُجد)</label><input id="prev" dir="ltr"></div>
+    </div>
+    <details class="em" id="emW"><summary>شحنتُ اضطرارياً لتفادي انقطاع الكهرباء</summary><div class="in"><div class="grid">
+      <div><label>التاريخ والوقت</label><input id="ndate" type="datetime-local"></div>
+      <div><label>مبلغ الشحن (جنيه)</label><input id="namt" inputmode="numeric"></div>
+      <div><label>المخصوم كمديونية (جنيه)</label><input id="nded" inputmode="numeric"></div>
+      <div><label>رقم إيصال الشحن</label><input id="nrec" dir="ltr"></div>
+      <div><label>رقم شكوى إثبات الحالة (بعد إرسالها)</label><input id="nno" dir="ltr"></div>
+    </div></div></details>
+    <p class="meta">لا يُحفظ شيء مما تكتبه، ولا يُرسَل شيء إلا إذا ضغطت «إرسال» بنفسك.</p>
+
+    <h2 style="margin-top:12px">الإرسال</h2>
+    <p class="meta">اضغط الأزرار بالترتيب، زراً بعد زر. كل زر يفتح واتساب (أو البريد) والرسالة مكتوبة فيه، فتضغط «إرسال» داخل واتساب ثم ترجع لهذه الصفحة للزر التالي. الزر الذي ضغطته تظهر عليه علامة ✓.</p>
+    <div id="sendlist"></div>
+    <details><summary class="meta">تعديل نص رسالة قبل إرسالها</summary>
+    <label>اختر الجهة</label>
+    <select id="to"></select>
+    <textarea id="preview"></textarea><p class="meta">عدّل النص بعد الانتهاء من تعبئة البيانات، لأن تغيير البيانات يعيد كتابة النص.</p>
+    <div class="row"><a class="btn" id="send" target="_blank" rel="noopener">إرسال النص المعدّل</a><button class="btn alt" id="copy" type="button">نسخ النص</button></div></details>
+    <p class="meta" id="tonote"></p>
+    <details><summary class="meta">متابعة الشكاوى</summary><ul class="meta">
+      <li>احفظ رقم كل شكوى وتاريخها، ولقطة شاشة لكل رسالة أرسلتها.</li>
+      <li>تابع بعد ثلاثة أيام عمل من القناة نفسها، واذكر رقم الشكوى في رسالة المتابعة.</li>
+      <li>اكتب رقم الشكوى في خانة «رقم شكوى سابقة»، فيدخل في الطلبات التالية.</li>
+      <li>إن مضى نحو خمسة عشر يوماً دون حل، انتقل إلى الخطوة التالية.</li>
+    </ul></details>
+
+    <h2 style="margin-top:12px">طلبات للطباعة</h2>
+    <div class="tabs" id="tabs"></div>
+    <div class="row"><button class="btn" onclick="window.print()">طباعة / حفظ PDF</button></div>
+    <details><summary class="meta">إرشادات الطباعة والتقديم</summary><ul class="meta">
+      <li>اطبع الطلب من نسختين، ووقّع عليهما.</li>
+      <li>أرفق: صورة البطاقة، ولقطة التوضيح (تُطبع تلقائياً مع الطلب)، ولقطات رسائل الواتساب التي أرسلتها، وصور إيصالات الشحن وشاشة العداد.</li>
+      <li>سلّم نسخة، واحتفظ بالأخرى بعد ختمها بالوارد ورقمه وتاريخه.</li>
+      <li>إن رُفض الاستلام، أرسل الطلب بالبريد المسجل بعلم الوصول، واحتفظ بالإيصال.</li>
+      <li>«حفظ PDF» يتيح إرسال الطلب ملفاً مرفقاً بالبريد الإلكتروني.</li>
+    </ul></details>
+  </div>
+  <p class="meta noprint">تقدر تعدّل في نص الطلب مباشرة بالضغط عليه قبل الطباعة.</p>
+  <div id="letter" contenteditable="true"></div>
+</section>
