@@ -1,10 +1,10 @@
 # Text integrity against the previous published version (docs/index.html at BASE_COMMIT):
 # every text segment, link, Arabic JS string and number (3+ digits, with its count) of the old page must still be in the new page,
-# except the changes requested explicitly in CONTENT.md / SPEC2.md item 1, listed in ALLOWED below. Prints the full difference list.
+# except the changes requested explicitly (SPEC3.md / NEWS2.md), listed in ALLOWED below. Prints the full difference list.
 # Usage: python test_integrity.py <new-page-path-or-url>
 import sys,os,re,subprocess,urllib.request,urllib.parse
 from collections import Counter
-BASE_COMMIT='242cb37'
+BASE_COMMIT='759aa2f'   # second update, as published
 ROOT=os.path.join(os.path.dirname(os.path.abspath(__file__)),'..','..')
 old=subprocess.run(['git','-C',ROOT,'show',f'{BASE_COMMIT}:docs/index.html'],capture_output=True,check=True).stdout.decode('utf-8')
 arg=sys.argv[1]
@@ -19,20 +19,7 @@ def js(s):
 nums=lambda s:Counter(re.findall(r'\d{3,}',re.sub(r'href="([^"]*)"',lambda m:urllib.parse.unquote(m.group(1)),re.sub(r'data:[a-z/+]+;base64,[A-Za-z0-9+/=]+','',re.sub(r'<style.*?</style>','',s,flags=re.S)))))
 # (kind, text-prefix) -> reason. Each must actually be missing (a stale entry fails too).
 ALLOWED={
- ('T','بوابة ملاك نيكست بوينت — دليل طلبات الكهرباء'):'SPEC2 §2/CONTENT §5: new <title>',
- ('T','طريقة التعامل مع مديونية عدادات الكهرباء'):'SPEC2 §1/CONTENT §2: old top title → «الكهرباء — مديونية العدادات الكودية» (h1 is now the wordmark)',
- ('T','شكراً للأستاذ حسن عواد، مدير الشؤون القانونية، على التوضيح.'):'CONTENT §2: header thanks line replaced by the short thanks line',
- ('T','🔔 تحديثات قادمة'):'SPEC2 §1: the link under the old title is now the «🔔 تحديثات» chip of the section bar (section title «تحديثات قادمة» unchanged)',
- ('T','شكر للأستاذ حسن عواد على الشفافية'):'CONTENT §2: long thanks paragraph (heading) replaced by the short line',
- ('T','نتوجه بالشكر إلى الأستاذ حسن عواد'):'CONTENT §2: long thanks paragraph replaced by the short line',
- ('T','نُشر في المجموعة العامة لملاك الكمبوند يوم الاثنين 26 أكتوبر 2026 الساعة 3:00 م'):'CONTENT §2: caption under the screenshot replaced',
- ('T','بوابة ملاك نيكست بوينت 🔌'):'CONTENT §5: new WhatsApp share text',
- ('T','بوابة ملاك نيكست بوينت'):'brand «ملاك نكست بوينت» on the printed sign (CONTENT §1)',
- ('T','دليل طلبات الكهرباء والعدادات الكودية'):'printed sign second line → tagline «معاً لرفاهية كمبوند نكست بوينت» (CONTENT §1)',
- ('H','https://wa.me/?text=بوابة ملاك نيكست بوينت'):'CONTENT §5: share link carries the new share text',
- ('J','بوابة ملاك نيكست بوينت — دليل طلبات الكهرباء'):'share-sheet title follows the new og:title',
- ('N','1251'):'one occurrence was in the long thanks paragraph (CONTENT §2); still in every letter',
- ('N','2022'):'one occurrence was in the long thanks paragraph (CONTENT §2); still in every letter',
+ ('T','عناوين وأخبار — العدادات الكودية'):'SPEC3 §2: the news view now covers every topic → title «الأخبار — أحكام وأخبار تخص ملاك الكمبوندات»; electricity news kept under «الكهرباء والمرافق»',
 }
 # SPEC2 item 1, inside letters and messages (and their no-JS copies): an old text passes when it is present after exactly this change
 def repl(s): return s.replace('المجموعة العامة لملاك الكمبوند','قناة الإعلانات بمجتمع الكمبوند').replace(' الساعة 3:00 م','')

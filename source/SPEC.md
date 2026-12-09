@@ -35,7 +35,7 @@
 3. **لا جمع بيانات**: لا تحليلات، لا كوكيز، لا خطوط أو مكتبات من CDN، لا أي طلب شبكة عند فتح الصفحة. يبقى `<meta name="robots" content="noindex">`.
 4. الصفحة ملف واحد مستقل (`index.html`). لا إطار عمل ولا خطوة بناء على الخادم.
 5. الشكاوى فردية: لا تضف أي صياغة جماعية.
-6. لا تنشر أي ملف غير `index.html` (و`.nojekyll`، وصور معاينة الرابط `og*.png` التي لا تحمّلها الصفحة نفسها، وصفحات الأقسام `gas/` و`kahraba/` و`qadaya/`، و`robots.txt` و`sitemap.xml`) في مجلد النشر.
+6. لا تنشر أي ملف غير `index.html` (و`.nojekyll`، وصور معاينة الرابط `og*.jpg` التي لا تحمّلها الصفحة نفسها، وصفحات الأقسام `gas/` و`kahraba/` و`qadaya/` و`news/`، و`robots.txt` و`sitemap.xml`) في مجلد النشر.
 
 ## 4) المهام بالترتيب
 
@@ -81,4 +81,4 @@
 ## 6) معلومات مساعدة
 - Pages مجاني للمستودعات العامة على الخطة المجانية.
 - اسم المستخدم في GitHub سيظهر في الرابط (`OWNER.github.io`). صاحب الطلب موافق على أن يكون الرابط علنياً.
-- لتحديث لاحق: عدّل `source/src/`، ثم `bash source/tools/build.sh`، ثم انسخ محتوى `dist/` كله إلى `docs/`، ثم commit وpush. صور المعاينة والأيقونة تُولَّد من `source/tools/make_og.py`، وصفحات الأقسام وrobots وsitemap من `make_site.py`. مواصفات التحديث الثاني في `SPEC2.md` ونصوصه في `CONTENT.md`.
+- لتحديث لاحق: عدّل `source/src/`، ثم `bash source/tools/build.sh`، ثم انسخ محتوى `dist/` كله إلى `docs/`، ثم commit وpush. صور المعاينة والأيقونة تُولَّد من `source/tools/make_og.py`، وصفحات الأقسام وrobots وsitemap من `make_site.py`. مواصفات التحديث الثاني في `SPEC2.md` ونصوصه في `CONTENT.md`، والثالث في `SPEC3.md` وأخباره في `NEWS2.md`.

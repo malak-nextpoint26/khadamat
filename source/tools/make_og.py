@@ -1,10 +1,10 @@
 # Generates the link-preview images (1200x630) and the home-screen icon (180x180) from the HTML templates below,
 # in the page's identity (same wordmark as the page header). Output in src/:
-#   og-v2.png (main), og-gas-v2.png, og-kahraba-v2.png, og-qadaya-v2.png, icon.png
+#   og-v3.jpg (main), og-gas-v3.jpg, og-kahraba-v3.jpg, og-qadaya-v3.jpg, og-news-v3.jpg, icon.png
 # Edit the design here, then run:  python tools/make_og.py      (bump OG_VER in site_config.py when the images change)
 import os,sys
 sys.path.insert(0,os.path.dirname(os.path.abspath(__file__)))
-from site_config import SITE_URL,TAGLINE,STRIP,SECTIONS,og_name
+from site_config import SITE_URL,TAGLINE,STRIP,SECTIONS,og_name,OG_MAX
 from playwright.sync_api import sync_playwright
 SRC=os.path.join(os.path.dirname(os.path.abspath(__file__)),'..','src')
 FONT='"Noto Kufi Arabic","Segoe UI","Geeza Pro",Tahoma,sans-serif'
@@ -29,7 +29,8 @@ MAIN=page(''':root{--glow:rgb(42 157 143 / .55);--bar:10px}
 .chip i{width:14px;height:14px;border-radius:50%;background:var(--c);flex:none}''',
 f'''<div class="box"><div class="wm"><b>ملاك</b> نكست بوينت</div><div class="tag">{TAGLINE}</div>
 <div class="chips"><span class="chip"><i style="--c:#8ee6cf"></i>الكهرباء</span><span class="chip"><i style="--c:#fb923c"></i>الغاز الطبيعي</span><span class="chip"><i style="--c:#fbbf24"></i>متابعة القضايا</span></div></div>''')
-ACC={'gas':('#fb923c','rgb(234 88 12 / .26)'),'kahraba':('#8ee6cf','rgb(42 157 143 / .55)'),'qadaya':('#fbbf24','rgb(217 119 6 / .24)')}
+ACC={'gas':('#fb923c','rgb(234 88 12 / .26)'),'kahraba':('#8ee6cf','rgb(42 157 143 / .55)'),'qadaya':('#fbbf24','rgb(217 119 6 / .24)'),'news':('#93c5fd','rgb(59 130 246 / .22)')}
+H1={'news':'82px'}
 def section(k):
   _,_,big,sub,_=SECTIONS[k]; c,glow=ACC[k]
   return page(f''':root{{--glow:{glow};--bar:6px}}
@@ -37,7 +38,7 @@ def section(k):
 .wm{{font-size:50px}}
 .kick{{display:flex;align-items:center;gap:18px;margin-top:46px}}
 .kick i{{width:22px;height:22px;border-radius:50%;background:{c};box-shadow:0 0 0 8px rgb(255 255 255 / .08)}}
-h1{{font-size:104px;font-weight:900;line-height:1.15;white-space:nowrap}}
+h1{{font-size:{H1.get(k,"104px")};font-weight:900;line-height:1.15;white-space:nowrap}}
 .sub{{font-size:48px;font-weight:700;color:{c};margin-top:18px}}''',
   f'<div class="box"><div class="wm"><b>ملاك</b> نكست بوينت</div><div class="kick"><i></i><h1>{big}</h1></div><div class="sub">{sub}</div></div>')
 ICON='''<!DOCTYPE html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><style>*{margin:0}body{width:180px;height:180px;overflow:hidden;display:grid;place-items:center;
@@ -50,11 +51,13 @@ with sync_playwright() as p:
   b=p.chromium.launch()
   for html,w,h,name in JOBS:
     pg=b.new_page(viewport={'width':w,'height':h},device_scale_factor=1); pg.set_content(html); pg.wait_for_timeout(150)
-    pg.screenshot(path=os.path.join(SRC,name)); pg.close()
+    assert pg.evaluate('document.documentElement.scrollWidth')<=w,name+' overflows'
+    pg.screenshot(path=os.path.join(SRC,name.replace('.jpg','.png'))); pg.close()
   b.close()
-# keep previews small (WhatsApp may skip large images): 256-colour palette PNG
+# previews as baseline JPEG q85, 1200x630, well under 200KB: WhatsApp tends to skip large images
 from PIL import Image
 for _,_,_,name in JOBS[:-1]:
-  f=os.path.join(SRC,name); im=Image.open(f).convert('RGB')
-  im.quantize(colors=256,method=Image.Quantize.MEDIANCUT,dither=Image.Dither.FLOYDSTEINBERG).save(f,optimize=True)
-print('previews + icon ->',os.path.abspath(SRC),[j[3] for j in JOBS])
+  png=os.path.join(SRC,name.replace('.jpg','.png')); f=os.path.join(SRC,name)
+  Image.open(png).convert('RGB').save(f,'JPEG',quality=85,optimize=True,progressive=False); os.remove(png)
+  assert os.path.getsize(f)<OG_MAX,(name,os.path.getsize(f))
+print('previews + icon ->',os.path.abspath(SRC),[(j[3],os.path.getsize(os.path.join(SRC,j[3]))) for j in JOBS])

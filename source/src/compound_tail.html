@@ -370,6 +370,12 @@ document.querySelectorAll('a.secshare').forEach(a=>a.addEventListener('click',e=
 // enlarge the post screenshot on tap (dialog sits in the top layer; closes on tap or with the button)
 $('gasZoom').addEventListener('click',()=>{const d=$('zoomDlg');$('zoomImg').src=$('gasImg').src;if(typeof d.showModal==='function')d.showModal()});
 $('zoomDlg').addEventListener('click',e=>{if(e.target.tagName!=='BUTTON')$('zoomDlg').close()});
+// news: topic filter with buttons only (no hash change, so the #news view stays open); without JS every topic shows under its heading
+function newsFilter(f){$('nfilter').querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.f===f)));
+  document.querySelectorAll('#news .topic').forEach(t=>{t.hidden=!(f==='all'||t.dataset.t===f)})}
+$('nfilter').hidden=false;$('xref2184').hidden=false;
+$('nfilter').addEventListener('click',e=>{const b=e.target.closest('button[data-f]');if(b)newsFilter(b.dataset.f)});
+$('xref2184').addEventListener('click',()=>{newsFilter('wadia');$('n-2184').scrollIntoView({block:'start'})});
 
 buildList();tabs();render();
 

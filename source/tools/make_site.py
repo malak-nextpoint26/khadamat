@@ -1,5 +1,5 @@
 # Link (hosted) version: same page, wording adapted for a public URL, plus search/preview tags and the published side files:
-#   dist/index.html, og-v2.png (+ og.png, same image), og-<section>-v2.png, <section>/index.html (own preview, then redirect), robots.txt, sitemap.xml
+#   dist/index.html, og-v3.jpg, og-<section>-v3.jpg, <section>/index.html (own preview, then redirect), robots.txt, sitemap.xml
 import sys,os,json,shutil,datetime,html
 src,outdir=sys.argv[1],sys.argv[2]
 s=open(src,encoding='utf-8').read()
@@ -14,11 +14,12 @@ def og_tags(title,desc,url,img,alt):
    '<meta property="og:type" content="website">','<meta property="og:locale" content="ar_AR">',
    f'<meta property="og:site_name" content="{BRAND}">',f'<meta property="og:title" content="{title}">',
    f'<meta property="og:description" content="{desc}">',f'<meta property="og:url" content="{url}">',
-   f'<meta property="og:image" content="{SITE_URL}{img}">','<meta property="og:image:type" content="image/png">',
+   f'<meta property="og:image" content="{SITE_URL}{img}">',f'<meta property="og:image:secure_url" content="{SITE_URL}{img}">',
+   '<meta property="og:image:type" content="image/jpeg">',
    '<meta property="og:image:width" content="1200">','<meta property="og:image:height" content="630">',
    f'<meta property="og:image:alt" content="{alt}">','<meta name="twitter:card" content="summary_large_image">',
    f'<meta name="twitter:title" content="{title}">',f'<meta name="twitter:description" content="{desc}">',
-   f'<meta name="twitter:image" content="{SITE_URL}{img}">'])
+   f'<meta name="twitter:image" content="{SITE_URL}{img}">',f'<meta name="twitter:image:alt" content="{alt}">'])
 LD=json.dumps({'@context':'https://schema.org','@type':'WebSite','name':BRAND,'alternateName':'Next Point Compound','description':DESC,'url':SITE_URL,'inLanguage':'ar'},ensure_ascii=False)
 SEO='\n'.join([f'<meta name="description" content="{DESC}">',f'<meta name="keywords" content="{KEYWORDS}">',
   f'<link rel="canonical" href="{SITE_URL}">',og_tags(OG_TITLE,DESC,SITE_URL,og_name(),'ملاك نكست بوينت — معاً لرفاهية كمبوند نكست بوينت'),
@@ -36,9 +37,8 @@ for a,b in R:
 assert 'noindex' not in s
 os.makedirs(outdir,exist_ok=True)
 open(os.path.join(outdir,'index.html'),'w',encoding='utf-8',newline='\n').write(s)
-# preview images: versioned names (WhatsApp cache), og.png kept as the same main image for older shares
+# preview images: versioned names, so WhatsApp fetches them again instead of reusing a cached (failed) preview
 shutil.copyfile(os.path.join(SRC,og_name()),os.path.join(outdir,og_name()))
-shutil.copyfile(os.path.join(SRC,og_name()),os.path.join(outdir,'og.png'))
 # one small page per section: its own preview, then straight to the section (no script, no extra request)
 for k,(anchor,suffix,big,sub,desc) in SECTIONS.items():
   shutil.copyfile(os.path.join(SRC,og_name(k)),os.path.join(outdir,og_name(k)))

@@ -131,6 +131,40 @@ a.btn.back,section a.back{background:transparent}
 .src{font-size:12px;color:var(--mut)}
 a.rd{display:inline-flex;align-items:center;min-height:44px;font-size:12.5px;font-weight:700;color:var(--acc);text-decoration:none}
 .dir li{margin-bottom:6px}
+/* news page: «before you act», topic filter (JS only; no hash change), item cards with a type tag */
+:root{--tg-n-bg:#0f4c5c;--tg-n-fg:#fff;--tg-n-ln:#0f4c5c;--tg-i-bg:#e6f4f5;--tg-i-fg:#0f4c5c;--tg-i-ln:#16697a;--tg-a-bg:#f1f5f9;--tg-a-fg:#334155;--tg-a-ln:#94a3b8;
+ --tg-l-bg:#f0fdf4;--tg-l-fg:#166534;--tg-l-ln:#86efac;--tg-s-bg:#eff6ff;--tg-s-fg:#1e40af;--tg-s-ln:#93c5fd;--tg-d-bg:#fef2f2;--tg-d-fg:#991b1b;--tg-d-ln:#fca5a5}
+@media (prefers-color-scheme:dark){:root{--tg-n-bg:#5fb3c4;--tg-n-fg:#062a33;--tg-n-ln:#5fb3c4;--tg-i-bg:#12313a;--tg-i-fg:#9bd9e5;--tg-i-ln:#2f6f7c;--tg-a-bg:#1f2a35;--tg-a-fg:#cbd5e1;--tg-a-ln:#4b5a6b;
+ --tg-l-bg:#12241a;--tg-l-fg:#86efac;--tg-l-ln:#2f6b45;--tg-s-bg:#172338;--tg-s-fg:#93c5fd;--tg-s-ln:#2b4a7a;--tg-d-bg:#2a1515;--tg-d-fg:#fca5a5;--tg-d-ln:#7f2a2a}}
+.before{background:var(--warnbg);border-color:var(--warnln)}.before>h2{color:var(--warn)}.before h2 .meta{font-weight:400}
+.before ol{margin:0;padding-inline-start:22px}.before li{margin:0 0 6px}.before li:last-child{margin:0}
+.nfilter{display:flex;flex-wrap:wrap;gap:var(--s2);margin:var(--s3) 0 var(--s1)}
+.nfilter button{min-height:44px;padding:0 14px;border-radius:var(--pill);border:1px solid var(--line);background:var(--card);color:var(--ink);font:700 13px/1.4 var(--ff-ui);cursor:pointer}
+.nfilter button[aria-pressed="true"]{background:var(--acc);border-color:var(--acc);color:var(--onacc)}
+.nlegend{margin:var(--s2) 2px 0;line-height:2.1}
+h2.th{display:flex;align-items:center;gap:var(--s2);font-size:17px;color:var(--ink);margin:var(--s5) 2px var(--s2)}
+h2.th::before{content:"";flex:none;width:6px;height:1.2em;border-radius:3px;background:linear-gradient(var(--mint),var(--acc2))}
+article.nc{background:var(--card);border:1px solid var(--line);border-radius:var(--r-lg);padding:12px 14px 6px;margin:var(--s2) 0;box-shadow:var(--sh1)}
+.nc-top{display:flex;align-items:center;flex-wrap:wrap;gap:6px;font-family:var(--ff-ui)}
+.nc-top time,.nc-top .when{font-size:13px;font-weight:700;color:var(--acc)}
+.nc h3{margin:6px 0 2px;font-size:15px;line-height:1.75}
+.nc p{margin:2px 0 0;font-size:14.5px}
+.nc-bot{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:0 12px;margin-top:2px}
+.nsrc{font-size:12.5px;color:var(--mut);font-family:var(--ff-ui)}
+.nc a.rd{padding:0 14px;margin:4px 0 6px;border:1px solid var(--acc);border-radius:var(--pill);font-size:13px}
+.tg{display:inline-block;font:700 12px/1.8 var(--ff-ui);padding:0 9px;border-radius:var(--pill);border:1px solid}
+.tgx{font-size:12px;color:var(--mut);font-family:var(--ff-ui)}
+.t-naqd{background:var(--tg-n-bg);color:var(--tg-n-fg);border-color:var(--tg-n-ln)}
+.t-ist{background:var(--tg-i-bg);color:var(--tg-i-fg);border-color:var(--tg-i-ln)}
+.t-awal{background:var(--tg-a-bg);color:var(--tg-a-fg);border-color:var(--tg-a-ln)}
+.t-law{background:var(--tg-l-bg);color:var(--tg-l-fg);border-color:var(--tg-l-ln)}
+.t-study{background:var(--tg-s-bg);color:var(--tg-s-fg);border-color:var(--tg-s-ln)}
+.t-dispute{background:var(--tg-d-bg);color:var(--tg-d-fg);border-color:var(--tg-d-ln)}
+.xref{font-size:13.5px;color:var(--mut);margin:var(--s2) 2px}
+.xbtn{min-height:44px;padding:0 14px;border-radius:var(--pill);border:1px solid var(--acc);background:transparent;color:var(--acc);font:700 13px var(--ff-ui);cursor:pointer;margin-inline-start:6px}
+.hlinks{display:flex;flex-wrap:wrap;align-items:flex-start;gap:0 8px}
+.hlinks details.mission[open]{flex-basis:100%;order:2}
+a.hnews{display:inline-flex;align-items:center;min-height:44px;margin-top:8px;padding:0 14px;border-radius:var(--pill);background:#0000002e;border:1px solid #ffffff59;color:#fff;font:700 13.5px var(--ff-ui);text-decoration:none}
 #updates section p{margin:0 0 10px}
 /* gas */
 .regcard{background:linear-gradient(160deg,var(--gasbg),var(--gasbg2));border:1px solid var(--gasln);border-top:4px solid var(--gasbtn)}
@@ -270,16 +304,18 @@ body.pmode #poster{display:block!important;background:#fff;color:#111;min-height
   <p class="wm-sub">بوابة معلومات لملاك كمبوند نكست بوينت — الهضبة الوسطى، المقطم</p>
   <p class="tagline">معاً لرفاهية كمبوند نكست بوينت</p>
   <p class="intro">مبادرة تطوعية من عدد محدود من الملاك، للمصلحة العامة: معلومة موثّقة بمصدرها، وخطوات واضحة، ورسائل جاهزة.</p>
+  <div class="hlinks"><a class="hnews" href="#news">📰 الأخبار</a>
   <details class="mission" id="mission"><summary>رسالتنا</summary><div>
     <p>هذه الصفحة اجتهاد شخصي من عدد محدود من ملاك الكمبوند. ليست صادرة عن الشركة المطوّرة، ولا تتحدث باسمها، ولا باسم الملاك جميعاً.</p>
     <p>نؤمن أن نجاح الكمبوند مسؤولية مشتركة، وأن الشركة شريك أساسي في استمراره ومكانته. لذلك نطلب دائماً تعاملاً يحفظ كرامة المالك وهيبة الشركة معاً: تبقى للشركة كلمتها ودورها القيادي في إدارة المكان، ويبقى للمالك حقه في أن يعرف ويسأل بالمستند.</p>
     <p>لا ننسب لأنفسنا جهد أحد. ننقل ما يُعلن بمصدره وتاريخه، ونضع الرابط ليتحقق كل قارئ بنفسه.</p>
-  </div></details>
+  </div></details></div>
 </div></header>
 <nav class="secbar" aria-label="الأقسام"><div class="wrap">
   <a class="sec on" href="#kahraba">⚡ الكهرباء</a>
   <a class="sec" href="#gas">🔥 الغاز الطبيعي</a>
   <a class="sec" href="#cases">⚖️ متابعة القضايا <span class="soon">قريباً</span></a>
+  <a class="sec" href="#news">📰 الأخبار</a>
   <a class="sec" href="#updates">🔔 تحديثات</a>
   <a class="sec" href="#share">📤 انشر</a>
 </div></nav>

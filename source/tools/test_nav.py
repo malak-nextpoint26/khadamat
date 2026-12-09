@@ -1,6 +1,6 @@
 # Navigation between the main page and every section (gas, cases, news, updates, share), with and without JavaScript,
 # on Chromium (390x844) and WebKit (iPhone 13 profile at 390x844):
-#   section bar (5 chips, in order, «قريباً» badge) opens each section (:target), the rest of the page is hidden, «رجوع» returns.
+#   section bar (6 chips, in order, «قريباً» badge, «📰 الأخبار») opens each section (:target), the rest of the page is hidden, «رجوع» returns.
 #   Also: compact header (section bar starts within ~45% of a 390x844 screen), «رسالتنا» closed by default,
 #   no fixed/sticky element anywhere, «تحديثات قادمة» texts + build date, and no network request.
 # Usage: python test_nav.py <path-or-url>
@@ -10,7 +10,7 @@ DATE_RE=rf'آخر تحديث: ([1-9]|[12]\d|3[01]) ({MONTHS}) 20\d\d'
 UPD=['هذه الصفحة تُحدَّث تباعاً بما يستجد من أخبار وقرارات وخطوات، على الرابط نفسه. احفظ الرابط وارجع إليه، فكل تحديث يظهر فيه تلقائياً.',
      'إن وصلك رد رسمي، أو رقم شكوى أفادك، أو خبر منشور برابطه، شاركه في جروب عمارتك ليستفيد غيرك.',
      'لا تشارك أسماء ولا أرقام هواتف ولا صور مستندات شخصية.']
-BAR=['⚡ الكهرباء','🔥 الغاز الطبيعي','⚖️ متابعة القضايا قريباً','🔔 تحديثات','📤 انشر']
+BAR=['⚡ الكهرباء','🔥 الغاز الطبيعي','⚖️ متابعة القضايا قريباً','📰 الأخبار','🔔 تحديثات','📤 انشر']
 VIEWS=['gas','cases','news','updates','share']
 sys.path.insert(0,os.path.dirname(os.path.abspath(__file__)))
 from pageurl import page_url
@@ -31,7 +31,7 @@ with sync_playwright() as p:
     vis=lambda s:pg.locator(s).first.is_visible()
     check(tag,'no-JS notice only without JS',vis('#nojs')==(not js))
     bar=[re.sub(r'\s+',' ',x).strip() for x in pg.locator('nav.secbar a.sec').all_inner_texts()]
-    check(tag,'section bar: 5 chips in order',bar==BAR,bar)
+    check(tag,f'section bar: {len(BAR)} chips in order',bar==BAR,bar)
     check(tag,'«قريباً» badge on cases chip',pg.locator('nav.secbar a[href="#cases"] .soon').inner_text().strip()=='قريباً')
     if js:
       top=pg.evaluate("document.querySelector('nav.secbar').getBoundingClientRect().top")
@@ -41,7 +41,7 @@ with sync_playwright() as p:
     fixed=pg.evaluate("[...document.querySelectorAll('body *')].filter(e=>/fixed|sticky/.test(getComputedStyle(e).position)&&e.getClientRects().length).map(e=>e.tagName+'#'+e.id+'.'+e.className)")
     check(tag,'no fixed/sticky element',not fixed,fixed)
     for v in VIEWS:
-      pg.click('.newsbtn' if v=='news' else f'nav.secbar a[href="#{v}"]'); pg.wait_for_timeout(200)   # news opens from its button in the electricity head
+      pg.click(f'nav.secbar a[href="#{v}"]'); pg.wait_for_timeout(200)
       others=[o for o in VIEWS if o!=v]
       st=dict(view=vis('#'+v),hero=vis('.hero'),bar=vis('nav.secbar'),form=vis('#out'),others=any(vis('#'+o) for o in others),top=round(pg.evaluate(f"document.getElementById('{v}').getBoundingClientRect().top")))
       check(tag,f'#{v} opens alone',st['view'] and not st['hero'] and not st['bar'] and not st['form'] and not st['others'] and abs(st['top'])<=2,st)
@@ -52,7 +52,7 @@ with sync_playwright() as p:
       pg.click(f'#{v} .vhead a.back'); pg.wait_for_timeout(200)
       check(tag,f'#{v} «رجوع» returns',vis('.hero') and vis('nav.secbar') and vis('#out') and not (pg.evaluate("location.hash")=='#'+v))
     # other ways in: news button, the big news card, the «جديد» banner, the header share icon; and back from the bottom buttons
-    for sel,v in [('.newsbtn','news'),('a.big[href="#news"]','news'),('#newbar .nb-main','gas'),('.shareico','share')]:
+    for sel,v in [('.newsbtn','news'),('.hero a.hnews','news'),('a.big[href="#news"]','news'),('#newbar .nb-main','gas'),('.shareico','share')]:
       pg.click(sel); pg.wait_for_timeout(200)
       check(tag,f'{sel} -> #{v}',vis('#'+v) and not vis('.hero'))
       pg.click(f'#{v} a.btn[href="#top"]'); pg.wait_for_timeout(200)
