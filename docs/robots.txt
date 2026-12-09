@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://malak-nextpoint26.github.io/khadamat/sitemap.xml

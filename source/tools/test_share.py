@@ -13,8 +13,8 @@ from playwright.sync_api import sync_playwright
 import zxingcpp
 from PIL import Image
 url=page_url(sys.argv[1]); http_url,srv=http_version(url); bad=0
-MSG=('بوابة ملاك نيكست بوينت 🔌\n'
-     'دليل عملي لطلبات الكهرباء والعدادات الكودية: خطوات واضحة، ورسائل جاهزة لكل وحدة، وآخر الأخبار بروابطها. لا تجمع أي بيانات.\n'
+MSG=('ملاك نكست بوينت 🏢\n'
+     'بوابة معلومات للملاك: مديونية عدادات الكهرباء برسائل جاهزة، والتسجيل في الغاز الطبيعي وآخر أخباره، بمصادرها. لا تجمع أي بيانات.\n'
      '{URL}\n'
      'انشره لمساعدة جيرانك.')
 def check(tag,name,ok,extra=''):
@@ -40,8 +40,8 @@ with sync_playwright() as p:
       pg=c.new_page(); pg.on('pageerror',lambda e:errs.append(str(e)))
       pg.goto(u0+('?fbclid=test123' if kind!='file' else '')+'#top'); pg.wait_for_timeout(150)
       # place + texts
-      pos=pg.evaluate("(()=>{const s=document.getElementById('share');return s.parentElement.lastElementChild===s&&s.parentElement.nextElementSibling.tagName==='FOOTER'})()")
-      check(tag,'section right before the disclaimer',pos)
+      pos=pg.evaluate("(()=>{const s=document.getElementById('share');return s.parentElement===document.body&&s.classList.contains('view')&&!!s.querySelector('.vhead a.back')})()")
+      check(tag,'own section (:target view) with «رجوع»',pos)
       check(tag,'title + line',pg.locator('#share h2').inner_text().strip()=='انشر لمساعدة جيرانك' and pg.locator('#share .lead').inner_text().strip()=='كل جار يستفيد يقوّي موقف الجميع. أرسل الرابط في جروب عمارتك.')
       # WhatsApp
       h=pg.get_attribute('#shWa','href')
@@ -52,7 +52,7 @@ with sync_playwright() as p:
       # native share
       check(tag,'«مشاركة…» shown when supported',pg.locator('#shNative').is_visible())
       pg.click('#shNative'); sh=pg.evaluate('window.__shared||null')
-      check(tag,'navigator.share called in the tap with title/text/url',bool(sh) and sh['url']==expect and sh['title']=='بوابة ملاك نيكست بوينت — دليل طلبات الكهرباء' and expect not in sh['text'] and sh['text'].startswith('بوابة ملاك نيكست بوينت'),sh and sh.get('url'))
+      check(tag,'navigator.share called in the tap with title/text/url',bool(sh) and sh['url']==expect and sh['title']=='ملاك نكست بوينت — الكهرباء والغاز الطبيعي' and expect not in sh['text'] and sh['text'].startswith('ملاك نكست بوينت'),sh and sh.get('url'))
       # copy
       pg.evaluate(COPY_SPY); pg.click('#shCopy')
       copied=pg.evaluate('window.__copied||null'); label=pg.locator('#shCopy').inner_text()
@@ -86,7 +86,7 @@ with sync_playwright() as p:
         size=(round(float(mb.group(1))),round(float(mb.group(2)))) if mb else None
         check(tag,'print: one A5 page',pages==1 and size==(420,595),(pages,size))
       pg.emulate_media(media='screen'); pg.click('#posterClose')
-      check(tag,'print: close restores the page',pg.locator('.hero').is_visible() and pg.locator('#share').is_visible() and not pg.locator('#poster').is_visible())
+      check(tag,'print: close returns to the share section',pg.locator('#share .sharecard').is_visible() and not pg.locator('#poster').is_visible() and not pg.evaluate("document.body.classList.contains('pmode')") and not pg.evaluate("!!document.getElementById('pgA5')"))
       check(tag,'no page errors',not errs,errs)
       c.close()
       # browser without navigator.share
